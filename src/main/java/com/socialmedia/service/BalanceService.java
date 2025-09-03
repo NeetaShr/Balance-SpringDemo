@@ -19,8 +19,14 @@ public class BalanceService {
 
     public List<Balance> findAllBalances() {
         return balanceRepository.findAll();
-
     }
+    public Balance findBalanceById(Long id) {
+        return balanceRepository.findById(id);
+    }
+    public Balance updateBalance(Long id, Balance balance) {
+        return balanceRepository.update(id, balance);
+    }
+
 }
 	
 

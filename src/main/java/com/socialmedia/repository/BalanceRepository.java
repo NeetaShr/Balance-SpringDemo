@@ -24,7 +24,23 @@ public class BalanceRepository {
 	 public List<Balance> findAll() {
 	        return new ArrayList<>(balanceMap.values());
 	    }
-	
+	 
+	 //fetch the balance with that id
+	 public Balance findById(Long id) {
+		    return balanceMap.get(id);
+		}
+	 
+	 public Balance update(Long id, Balance balance) {
+	        Balance existing = balanceMap.get(id);
+	        if (existing != null) {
+	            existing.setAccountHolder(balance.getAccountHolder());
+	            existing.setAmount(balance.getAmount());
+	            balanceMap.put(id, existing);
+	            return existing;
+	        }
+	        return null; 
+	    }
+	 
 	}
 
 	
